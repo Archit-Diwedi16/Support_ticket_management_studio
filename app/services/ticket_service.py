@@ -10,6 +10,7 @@ class TicketService:
         })
         ticket: Ticket = Ticket.model_validate(ticket_data)
         self.ticket_repository.create_ticket(ticket)
+        return ticket
 
     def get_all_tickets(self):
         return self.ticket_repository.get_all_tickets()

@@ -1,4 +1,12 @@
+from app.models.ticket import CreateTicketRequest, TicketPriority
+from app.services.ticket_service import TicketService
+from app.repositories.ticket_repository import TicketRepository
+
+
 def main():
+    ticket_repository = TicketRepository()
+
+    ticket_service = TicketService(ticket_repository=ticket_repository)
     print("welcome to Support Ticket Management Studio")
     print("We are here to help you manage your support tickets efficiently.")
     while True:
@@ -11,7 +19,21 @@ def main():
             print("Invalid option. Please select a valid option.")
             continue
         if(input_option == "1"):
-            print("Ticket creation will be available soon.")
+            customer_name = input("Enter your name: ")
+            customer_email = input("Enter your email: ")
+            ticket_title = input("Enter the title of the support ticket: ")
+            ticket_description = input("Enter the description of the support ticket: ")
+            priority = input("Enter the priority of the support ticket By Default it's Medium(Low, Medium, High): ").strip() or "Medium"
+            create_ticket_request : CreateTicketRequest = CreateTicketRequest(
+                customer_name=customer_name,
+                customer_email=customer_email,
+                title=ticket_title,
+                description=ticket_description,
+                priority=TicketPriority(priority) if priority in TicketPriority.__members__ else TicketPriority.MEDIUM
+            )
+            ticket = ticket_service.create_ticket(create_ticket_request)
+            print(f"Ticket created successfully! Ticket ID: {ticket.ticket_id}, customerName: {ticket.customer_name}, customerEmail: {ticket.customer_email}, title: {ticket.title}, description: {ticket.description}, Priority: {ticket.priority}, Status: {ticket.status}, Created Date: {ticket.created_date}")
+
         if(input_option == "2"):
             print("Ticket viewing will be available soon.")
         if(input_option == "3"):
