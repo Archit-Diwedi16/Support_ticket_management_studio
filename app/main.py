@@ -10,8 +10,9 @@ def main():
         if(input_option == "3"):
             print("Thank you for using Support Ticket Management Studio. Goodbye!")
             break
-        if(input_option > "3" or input_option < "1"):
+        if input_option not in ("1", "2", "3"):
             print("Invalid option. Please select a valid option.")
+            continue
 
 
 
