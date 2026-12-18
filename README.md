@@ -18,7 +18,10 @@ Support_ticket_management_studio/
 │
 ├── app/
 │   ├── __init__.py
-│   └── main.py
+│   ├── main.py
+│   └── models/
+│       ├── __init__.py
+│       └── ticket.py
 │
 ├── requirements.txt
 ├── README.md
