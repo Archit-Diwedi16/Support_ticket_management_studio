@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from pydantic import BaseModel,TypeAdapter
+from pydantic import TypeAdapter
 from app.models.ticket import Ticket
 
 class TicketRepository:
