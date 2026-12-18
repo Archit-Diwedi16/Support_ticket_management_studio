@@ -3,9 +3,12 @@ class TicketService:
     def __init__(self, ticket_repository):
         self.ticket_repository = ticket_repository
 
-    def create_ticket(self, createTicket: CreateTicketRequest):
-        ticket: Ticket = Ticket.model_validate(createTicket.model_dump())
-        ticket.ticket_id = self.generate_ticket_id()
+    def create_ticket(self, create_ticket: CreateTicketRequest):
+        ticket_data = create_ticket.model_dump()
+        ticket_data.update({
+            "ticket_id": self.generate_ticket_id(),
+        })
+        ticket: Ticket = Ticket.model_validate(ticket_data)
         self.ticket_repository.create_ticket(ticket)
 
     def get_all_tickets(self):
