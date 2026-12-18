@@ -7,12 +7,16 @@ def main():
         print("2. View existing support tickets")
         print("3. exit")
         input_option = input("Enter your choice (1, 2, or 3): ")
-        if(input_option == "3"):
-            print("Thank you for using Support Ticket Management Studio. Goodbye!")
-            break
         if input_option not in ("1", "2", "3"):
             print("Invalid option. Please select a valid option.")
             continue
+        if(input_option == "1"):
+            print("Ticket creation will be available soon.")
+        if(input_option == "2"):
+            print("Ticket viewing will be available soon.")
+        if(input_option == "3"):
+            print("Thank you for using Support Ticket Management Studio. Goodbye!")
+            break
 
 
 
