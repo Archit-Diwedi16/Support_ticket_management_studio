@@ -5,7 +5,7 @@ from app.models.ticket import Ticket
 
 class TicketRepository(BaseModel):
     tickets: list[Ticket] = []
-    file_path: Path = Path("data/tickets.json")
+    file_path: Path = Path("app/data/tickets.json")
     json_text: str = file_path.read_text(encoding="utf-8")
 
     def create_ticket(self, ticket):
@@ -15,6 +15,7 @@ class TicketRepository(BaseModel):
         self.file_path.write_text(updated_tickets, encoding="utf-8")
 
     def get_all_tickets(self):
+        json_text: str = self.file_path.read_text(encoding="utf-8")
         ticket_adapter = TypeAdapter(list[Ticket])
-        self.tickets = ticket_adapter.validate_json(self.json_text)
+        self.tickets = ticket_adapter.validate_json(json_text)
         return self.tickets
