@@ -12,6 +12,6 @@ class TicketService:
     def generate_ticket_id(self):
         tickets = self.ticket_repository.get_all_tickets()
         if not tickets:
-            return "TKT-"+str(1)
+            return "TKT-"+str(1).zfill(4)
         max_ticket_id = max(int(ticket.ticket_id.split("-")[1]) for ticket in tickets)
-        return "TKT-"+str(max_ticket_id + 1)
+        return "TKT-"+str(max_ticket_id + 1).zfill(4)
