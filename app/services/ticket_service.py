@@ -1,9 +1,10 @@
-from app.models.ticket import Ticket
+from app.models.ticket import CreateTicketRequest, Ticket, TicketStatus
 class TicketService:
     def __init__(self, ticket_repository):
         self.ticket_repository = ticket_repository
 
-    def create_ticket(self, ticket: Ticket):
+    def create_ticket(self, createTicket: CreateTicketRequest):
+        ticket: Ticket = Ticket.model_validate(createTicket.model_dump())
         ticket.ticket_id = self.generate_ticket_id()
         self.ticket_repository.create_ticket(ticket)
 
