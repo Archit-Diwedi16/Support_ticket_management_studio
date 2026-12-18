@@ -1,9 +1,10 @@
+from app.models.ticket import Ticket
 class TicketService:
     def __init__(self, ticket_repository):
         self.ticket_repository = ticket_repository
 
-    def create_ticket(self, ticket):
-        ticket.TicketId = self.generate_ticket_id()
+    def create_ticket(self, ticket: Ticket):
+        ticket.ticket_id = self.generate_ticket_id()
         self.ticket_repository.create_ticket(ticket)
 
     def get_all_tickets(self):
@@ -12,5 +13,5 @@ class TicketService:
         tickets = self.ticket_repository.get_all_tickets()
         if not tickets:
             return "TKT-"+str(1)
-        max_ticket_id = max(ticket.TicketId for ticket in tickets)
+        max_ticket_id = max(int(ticket.ticket_id.split("-")[1]) for ticket in tickets)
         return "TKT-"+str(max_ticket_id + 1)

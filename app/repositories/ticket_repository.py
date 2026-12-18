@@ -6,7 +6,7 @@ from app.models.ticket import Ticket
 class TicketRepository:
     file_path: Path = Path("app/data/ticket.json")
 
-    def create_ticket(self, ticket):
+    def create_ticket(self, ticket: Ticket):
         tickets=self.get_all_tickets()
         tickets.append(ticket)
         updated_tickets = TypeAdapter(list[Ticket]).dump_json(tickets).decode("utf-8")
