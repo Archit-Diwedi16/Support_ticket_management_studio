@@ -1,6 +1,6 @@
 from enum import StrEnum
-from pydantic import BaseModel, Field, ValidationError
-from datetime import datetime
+from pydantic import BaseModel, Field, ValidationError, EmailStr
+from datetime import datetime, timezone
 
 class TicketPriority(StrEnum):
     LOW = "Low"
@@ -14,11 +14,11 @@ class TicketStatus(StrEnum):
     CLOSED = "Closed"
 
 class Ticket(BaseModel):
-    ticketId: str = Field(min_length=1, max_length=20)
-    customerName: str = Field(min_length=1, max_length=20)
-    customerEmail: str = Field(min_length=1, max_length=20)
-    title: str = Field(min_length=1, max_length=20)
-    description: str = Field(min_length=1, max_length=20)
-    priority: TicketPriority = Field(default=TicketPriority.LOW)
+    ticket_id: str = Field(min_length=1, max_length=20)
+    customer_name: str = Field(min_length=1, max_length=100)
+    customer_email: EmailStr = Field(min_length=1, max_length=100)
+    title: str = Field(min_length=1, max_length=150)
+    description: str = Field(min_length=1, max_length=5000)
+    priority: TicketPriority = Field(default=TicketPriority.MEDIUM)
     status: TicketStatus = Field(default=TicketStatus.OPEN)
-    createdDate: datetime = Field(default_factory=datetime.now)
+    created_date: datetime = datetime.now(timezone.utc)
