@@ -23,7 +23,7 @@ def main():
             customer_email = input("Enter your email: ")
             ticket_title = input("Enter the title of the support ticket: ")
             ticket_description = input("Enter the description of the support ticket: ")
-            priority = input("Enter the priority of the support ticket By Default it's Medium(Low, Medium, High): ").strip() or "Medium"
+            priority = input("Enter the priority of the support ticket By Default it's Medium(Low, Medium, High): ").strip().capitalize() or "Medium"
             create_ticket_request : CreateTicketRequest = CreateTicketRequest(
                 customer_name=customer_name,
                 customer_email=customer_email,
