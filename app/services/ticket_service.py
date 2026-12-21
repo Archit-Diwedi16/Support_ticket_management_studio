@@ -16,8 +16,12 @@ class TicketService:
         tickets: list[Ticket] = self.ticket_repository.get_all_tickets()
         for key, value in filters.items():
             if key == "status":
+                if(value not in TicketStatus.__members__):
+                    raise ValueError(f"Invalid status value: {value}. Valid values are: {[status.value for status in TicketStatus]}")
                 tickets = [ticket for ticket in tickets if ticket.status == TicketStatus(value)]
             elif key == "priority":
+                if(value not in TicketPriority.__members__):
+                    raise ValueError(f"Invalid priority value: {value}. Valid values are: {[priority.value for priority in TicketPriority]}")
                 tickets = [ticket for ticket in tickets if ticket.priority == TicketPriority(value)]
             elif key == "customer_email":
                 tickets = [ticket for ticket in tickets if ticket.customer_email == value]

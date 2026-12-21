@@ -4,7 +4,7 @@ from pydantic import TypeAdapter
 from app.models.ticket import Ticket
 
 class TicketRepository:
-    file_path: Path = Path("app/data/ticket.json")
+    file_path: Path = Path(__file__).resolve().parent.parent / "data"/"ticket.json"
 
     def create_ticket(self, ticket: Ticket):
         tickets=self.get_all_tickets()

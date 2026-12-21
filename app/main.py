@@ -32,7 +32,7 @@ def main():
                 priority=TicketPriority(priority) if priority in TicketPriority.__members__ else TicketPriority.MEDIUM
             )
             ticket = ticket_service.create_ticket(create_ticket_request)
-            print(f"Ticket created successfully! Ticket ID: {ticket.ticket_id}, customerName: {ticket.customer_name}, customerEmail: {ticket.customer_email}, title: {ticket.title}, description: {ticket.description}, Priority: {ticket.priority}, Status: {ticket.status}, Created Date: {ticket.created_date}")
+            print(f"Ticket created successfully! Ticket ID: {ticket.ticket_id},\n customerName: {ticket.customer_name},\n customerEmail: {ticket.customer_email},\n title: {ticket.title},\n description: {ticket.description},\n Priority: {ticket.priority},\n Status: {ticket.status},\n Created Date: {ticket.created_date}\n")
 
         if(input_option == "2"):
             return_all_tickets = ticket_service.get_all_tickets()
@@ -40,9 +40,9 @@ def main():
             if not return_all_tickets:
                 print("No tickets found.")
             else:
-                print("Existing Support Tickets:")
+                print("Existing Support Tickets:\n")
                 for ticket in return_all_tickets:
-                    print(f"Ticket ID: {ticket.ticket_id}, customerName: {ticket.customer_name}, customerEmail: {ticket.customer_email}, title: {ticket.title}, description: {ticket.description}, Priority: {ticket.priority}, Status: {ticket.status}, Created Date: {ticket.created_date}")
+                    print(f" Ticket ID: {ticket.ticket_id},\n customerName: {ticket.customer_name},\n customerEmail: {ticket.customer_email},\n title: {ticket.title},\n description: {ticket.description},\n Priority: {ticket.priority},\n Status: {ticket.status},\n Created Date: {ticket.created_date}\n")
         if(input_option == "3"):
             print("Thank you for using Support Ticket Management Studio. Goodbye!")
             break
