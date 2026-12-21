@@ -1,4 +1,4 @@
-from app.models.ticket import CreateTicketRequest, Ticket, TicketStatus
+from app.models.ticket import CreateTicketRequest, Ticket, TicketPriority, TicketStatus
 class TicketService:
     def __init__(self, ticket_repository):
         self.ticket_repository = ticket_repository
@@ -12,8 +12,23 @@ class TicketService:
         self.ticket_repository.create_ticket(ticket)
         return ticket
 
-    def get_all_tickets(self):
-        return self.ticket_repository.get_all_tickets()
+    def get_all_tickets(self,**filters):
+        tickets: list[Ticket] = self.ticket_repository.get_all_tickets()
+        for key, value in filters.items():
+            if key == "status":
+                tickets = [ticket for ticket in tickets if ticket.status == TicketStatus(value)]
+            elif key == "priority":
+                tickets = [ticket for ticket in tickets if ticket.priority == TicketPriority(value)]
+            elif key == "customer_email":
+                tickets = [ticket for ticket in tickets if ticket.customer_email == value]
+            elif key == "customer_name":
+                tickets = [ticket for ticket in tickets if ticket.customer_name == value]
+            elif key == "title":
+                tickets = [ticket for ticket in tickets if ticket.title == value]
+            elif key == "description":
+                tickets = [ticket for ticket in tickets if ticket.description == value]
+        return tickets
+
     def generate_ticket_id(self):
         tickets = self.ticket_repository.get_all_tickets()
         if not tickets:

@@ -35,7 +35,14 @@ def main():
             print(f"Ticket created successfully! Ticket ID: {ticket.ticket_id}, customerName: {ticket.customer_name}, customerEmail: {ticket.customer_email}, title: {ticket.title}, description: {ticket.description}, Priority: {ticket.priority}, Status: {ticket.status}, Created Date: {ticket.created_date}")
 
         if(input_option == "2"):
-            print("Ticket viewing will be available soon.")
+            return_all_tickets = ticket_service.get_all_tickets()
+            return_all_tickets = sorted(return_all_tickets, key=lambda x: x.created_date, reverse=True)
+            if not return_all_tickets:
+                print("No tickets found.")
+            else:
+                print("Existing Support Tickets:")
+                for ticket in return_all_tickets:
+                    print(f"Ticket ID: {ticket.ticket_id}, customerName: {ticket.customer_name}, customerEmail: {ticket.customer_email}, title: {ticket.title}, description: {ticket.description}, Priority: {ticket.priority}, Status: {ticket.status}, Created Date: {ticket.created_date}")
         if(input_option == "3"):
             print("Thank you for using Support Ticket Management Studio. Goodbye!")
             break
