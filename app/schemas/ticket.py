@@ -52,3 +52,4 @@ class TicketResponse(BaseTicket):
 
 class TicketStatusUpdate(BaseModel):
     status: TicketStatus = TicketStatus.OPEN
+    model_config = ConfigDict(extra="forbid")
