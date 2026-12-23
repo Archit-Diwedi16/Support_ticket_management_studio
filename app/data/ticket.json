@@ -1,1 +1,22 @@
-[]
+[
+    {
+        "customer_name": "Archit Diwedi",
+        "customer_email": "Archit.Diwedi@gmail.com",
+        "title": "create a new Ai project",
+        "description": "you have to start building a ai automation setup for a big companies",
+        "priority": "Medium",
+        "ticket_id": "TKT-0001",
+        "status": "Open",
+        "created_date": "2026-12-18T11:23:12.260971Z"
+    },
+    {
+        "customer_name": "ritika sharma",
+        "customer_email": "ritika.sharma@gmail.com",
+        "title": "fsbhsrfghskrcrskngf",
+        "description": "srcfhrbfghfngcbrfhnxcuhg",
+        "priority": "Medium",
+        "ticket_id": "TKT-0002",
+        "status": "Open",
+        "created_date": "2026-12-18T11:25:22.750725Z"
+    }
+]
