@@ -4,16 +4,23 @@ from pydantic import TypeAdapter
 from app.models.ticket import Ticket
 
 class TicketRepository:
-    file_path: Path = Path(__file__).resolve().parent.parent / "data"/"ticket.json"
+    __file_path: Path = Path(__file__).resolve().parent.parent / "data"/"ticket.json"
+
+    def __ensure_file_exists(self):
+        if not self.__file_path.exists():
+            self.__file_path.parent.mkdir(parents=True, exist_ok=True)
+            self.__file_path.write_text("[]", encoding="utf-8")
 
     def create_ticket(self, ticket: Ticket):
+        self.__ensure_file_exists()
         tickets=self.get_all_tickets()
         tickets.append(ticket)
         updated_tickets = TypeAdapter(list[Ticket]).dump_json(tickets).decode("utf-8")
-        self.file_path.write_text(updated_tickets, encoding="utf-8")
+        self.__file_path.write_text(updated_tickets, encoding="utf-8")
 
     def get_all_tickets(self):
-        json_text: str = self.file_path.read_text(encoding="utf-8")
+        self.__ensure_file_exists()
+        json_text: str = self.__file_path.read_text(encoding="utf-8")
         ticket_adapter = TypeAdapter(list[Ticket])
         tickets = ticket_adapter.validate_json(json_text)
         return tickets
