@@ -2,7 +2,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from pydantic import TypeAdapter
-from app.models.ticket import Ticket
+from app.models.ticket import Ticket, TicketStatus
 
 class TicketRepository:
     __file_path: Path = Path(__file__).resolve().parent.parent / "data"/"ticket.json"
@@ -51,11 +51,21 @@ class TicketRepository:
         tickets = self._read_tickets_from_file()
         for index, ticket in enumerate(tickets):
             if ticket.ticket_id ==ticket_id:
-                dummy_ticket = tickets[index]
+                original_ticket = tickets[index]
                 tickets[index] = updated_ticket
                 tickets[index].updated_date = datetime.now(timezone.utc)
-                tickets[index].created_date = dummy_ticket.created_date
-                tickets[index].ticket_id = dummy_ticket.ticket_id
+                tickets[index].created_date = original_ticket.created_date
+                tickets[index].ticket_id = original_ticket.ticket_id
                 self._write_tickets_to_file(tickets)
-                return updated_ticket
+                return tickets[index]
+        return None
+
+    def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket | None:
+        tickets = self._read_tickets_from_file()
+        for index,ticket in enumerate(tickets):
+            if ticket.ticket_id == ticket_id:
+                tickets[index].status = status
+                tickets[index].updated_date = datetime.now(timezone.utc)
+                self._write_tickets_to_file(tickets)
+                return tickets[index]
         return None
