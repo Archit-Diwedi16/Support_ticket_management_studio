@@ -13,12 +13,19 @@ class TicketRepository:
 
     def create_ticket(self, ticket: Ticket):
         self._ensure_file_exists()
-        tickets=self.get_all_tickets()
+        tickets=self._read_tickets_from_file()
         tickets.append(ticket)
         self._write_tickets_to_file(tickets)
 
     def get_all_tickets(self):
         return self._read_tickets_from_file()
+
+    def get_ticket_by_id(self, ticket_id: str):
+        tickets = self._read_tickets_from_file()
+        for ticket in tickets:
+            if ticket.ticket_id == ticket_id:
+                return ticket
+        return None
 
     def _read_tickets_from_file(self):
         self._ensure_file_exists()
