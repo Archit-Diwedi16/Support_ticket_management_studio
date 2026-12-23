@@ -1,4 +1,3 @@
-
 from datetime import datetime, timezone
 from enum import Enum
 
@@ -17,12 +16,16 @@ class TicketStatus(str, Enum):
     RESOLVED = "Resolved"
     CLOSED = "Closed"
 
-class BaseTicket(BaseModel):
+
+class Ticket(BaseModel):
     customer_name: str = Field(min_length=2, max_length=100)
     customer_email: EmailStr = Field(max_length=254)
     title: str = Field(min_length=5, max_length=150)
     description: str = Field(min_length=10, max_length=5000)
     priority: TicketPriority = TicketPriority.MEDIUM
+    ticket_id: str = Field(min_length=1, max_length=20)
+    status: TicketStatus = TicketStatus.OPEN
+    created_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     @field_validator("customer_name", mode="before")
     @classmethod
@@ -31,7 +34,7 @@ class BaseTicket(BaseModel):
             value = value.strip()
 
         return value
-    
+
     @field_validator("customer_email", mode="before")
     @classmethod
     def validate_customer_email(cls, value):
@@ -51,12 +54,4 @@ class BaseTicket(BaseModel):
     def validate_description(cls, value):
         if isinstance(value, str):
             value = value.strip()
-        return value 
-
-
-class Ticket(BaseTicket):
-    ticket_id: str = Field(min_length=1, max_length=20)
-    status: TicketStatus = TicketStatus.OPEN
-    created_date: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc)
-    )
+        return value
