@@ -1,5 +1,5 @@
 from typing import Protocol
-from app.models.ticket import Ticket
+from app.models.ticket import Ticket, TicketStatus
 
 class ITicketRepository(Protocol):
     def create_ticket(self, ticket: Ticket) -> Ticket:
@@ -14,8 +14,8 @@ class ITicketRepository(Protocol):
     def delete_ticket(self, ticket_id: str) -> bool:
         ...
 
-    def list_tickets(self) -> list[Ticket]:
+    def get_all_tickets(self) -> list[Ticket]:
         ...
 
-    def update_ticket_status(self, ticket_id: str, status: str) -> Ticket | None:
+    def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket | None:
         ...
