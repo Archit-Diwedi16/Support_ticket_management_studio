@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import datetime, timezone
 
 from pydantic import TypeAdapter
 from app.models.ticket import Ticket
@@ -45,3 +46,16 @@ class TicketRepository:
             return False
         self._write_tickets_to_file(updated_tickets)
         return True
+
+    def update_ticket(self, ticket_id: str, updated_ticket: Ticket) -> Ticket | None:
+        tickets = self._read_tickets_from_file()
+        for index, ticket in enumerate(tickets):
+            if ticket.ticket_id ==ticket_id:
+                dummy_ticket = tickets[index]
+                tickets[index] = updated_ticket
+                tickets[index].updated_date = datetime.now(timezone.utc)
+                tickets[index].created_date = dummy_ticket.created_date
+                tickets[index].ticket_id = dummy_ticket.ticket_id
+                self._write_tickets_to_file(tickets)
+                return updated_ticket
+        return None
