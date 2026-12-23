@@ -60,6 +60,3 @@ class Ticket(BaseTicket):
     created_date: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
-
-class CreateTicketRequest(BaseTicket):
-    pass

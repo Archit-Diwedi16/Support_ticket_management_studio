@@ -2,12 +2,7 @@ from fastapi import FastAPI, Request
 from starlette.responses import JSONResponse
 from app.core.config import settings
 from app.api.v1 import tickets
-from app.core.exceptions import (
-    AppException,
-    TicketNotFoundError,
-    TicketAlreadyExistsError,
-    InvalidTicketOperationError
-)
+from app.core.exceptions import AppException
 
 app = FastAPI(
     title=settings.APP_NAME,
