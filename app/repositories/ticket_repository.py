@@ -20,7 +20,7 @@ class TicketRepository:
     def get_all_tickets(self):
         return self._read_tickets_from_file()
 
-    def get_ticket_by_id(self, ticket_id: str):
+    def get_ticket_by_id(self, ticket_id: str) -> Ticket | None:
         tickets = self._read_tickets_from_file()
         for ticket in tickets:
             if ticket.ticket_id == ticket_id:
@@ -37,3 +37,11 @@ class TicketRepository:
     def _write_tickets_to_file(self, tickets: list[Ticket]):
         updated_tickets = TypeAdapter(list[Ticket]).dump_json(tickets).decode("utf-8")
         self.__file_path.write_text(updated_tickets, encoding="utf-8")
+
+    def delete_ticket(self, ticket_id: str) -> bool:
+        tickets = self._read_tickets_from_file()
+        updated_tickets = [ticket for ticket in tickets if ticket.ticket_id != ticket_id]
+        if len(updated_tickets) == len(tickets):
+            return False
+        self._write_tickets_to_file(updated_tickets)
+        return True
