@@ -1,6 +1,6 @@
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator,ConfigDict
 from app.models.ticket import TicketStatus, TicketPriority
-from datetime import datetime, timezone
+from datetime import datetime
 
 class BaseTicket(BaseModel):
     customer_name: str = Field(min_length=2, max_length=100)
@@ -8,6 +8,7 @@ class BaseTicket(BaseModel):
     title: str = Field(min_length=5, max_length=150)
     description: str = Field(min_length=10, max_length=5000)
     priority: TicketPriority = TicketPriority.MEDIUM
+    model_config = ConfigDict(extra="forbid")
 
     @field_validator("customer_name", mode="before")
     @classmethod
@@ -46,8 +47,8 @@ class TicketUpdate(BaseTicket):
 class TicketResponse(BaseTicket):
     ticket_id: str = Field(min_length=1, max_length=20)
     status: TicketStatus = TicketStatus.OPEN
-    created_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
-    upadated_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    created_date: datetime
+    updated_date: datetime | None = None
 
 class TicketStatusUpdate(BaseModel):
     status: TicketStatus = TicketStatus.OPEN
