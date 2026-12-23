@@ -51,5 +51,5 @@ class TicketResponse(BaseTicket):
     updated_date: datetime | None = None
 
 class TicketStatusUpdate(BaseModel):
-    status: TicketStatus = TicketStatus.OPEN
+    status: TicketStatus
     model_config = ConfigDict(extra="forbid")
