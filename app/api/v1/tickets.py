@@ -6,4 +6,4 @@ router = APIRouter()
 
 @router.get("")
 async def get_tickets(service: TicketService = Depends(get_ticket_service)):
-    return await service.get_tickets()
+    pass

@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from routers import tickets
+from app.api.v1 import tickets
 
 app=FastAPI()
 
