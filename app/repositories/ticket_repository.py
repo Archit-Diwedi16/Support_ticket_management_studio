@@ -15,8 +15,7 @@ class TicketRepository:
         self._ensure_file_exists()
         tickets=self.get_all_tickets()
         tickets.append(ticket)
-        updated_tickets = TypeAdapter(list[Ticket]).dump_json(tickets).decode("utf-8")
-        self.__file_path.write_text(updated_tickets, encoding="utf-8")
+        self._write_tickets_to_file(tickets)
 
     def get_all_tickets(self):
         return self._read_tickets_from_file()
@@ -27,3 +26,7 @@ class TicketRepository:
         ticket_adapter = TypeAdapter(list[Ticket])
         tickets = ticket_adapter.validate_json(json_text)
         return tickets
+
+    def _write_tickets_to_file(self, tickets: list[Ticket]):
+        updated_tickets = TypeAdapter(list[Ticket]).dump_json(tickets).decode("utf-8")
+        self.__file_path.write_text(updated_tickets, encoding="utf-8")
