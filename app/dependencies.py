@@ -1,7 +1,7 @@
 from fastapi import Depends
 
-from repositories.ticket_repository import TicketRepository
-from services.ticket_service import TicketService
+from app.repositories.ticket_repository import TicketRepository
+from app.services.ticket_service import TicketService
 
 
 def get_ticket_repository() -> TicketRepository:
