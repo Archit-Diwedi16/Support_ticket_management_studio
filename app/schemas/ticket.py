@@ -47,7 +47,7 @@ class TicketResponse(BaseTicket):
     ticket_id: str = Field(min_length=1, max_length=20)
     status: TicketStatus = TicketStatus.OPEN
     created_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    upadated_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class TicketStatusUpdate(BaseModel):
-    ticket_id: str = Field(min_length=1, max_length=20)
     status: TicketStatus = TicketStatus.OPEN

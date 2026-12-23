@@ -26,6 +26,7 @@ class Ticket(BaseModel):
     ticket_id: str = Field(min_length=1, max_length=20)
     status: TicketStatus = TicketStatus.OPEN
     created_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_date: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
     @field_validator("customer_name", mode="before")
     @classmethod
