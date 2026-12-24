@@ -26,3 +26,12 @@ def create_ticket(
     ticket_create: TicketCreate, service: ITicketService = Depends(get_ticket_service)
 ):
     return service.create_ticket(ticket_create)
+
+@router.delete("/{ticket_id}",response_model=bool)
+def delete_ticket(
+    ticket_id: str = Path(
+            ..., description="Unique Id of Ticket", min_length=8, max_length=20
+        ),
+        service: ITicketService = Depends(get_ticket_service),
+):
+    return service.delete_ticket(ticket_id)
