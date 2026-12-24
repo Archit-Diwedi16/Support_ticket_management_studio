@@ -4,8 +4,9 @@ from datetime import datetime, timezone
 from pydantic import TypeAdapter
 from app.models.ticket import Ticket, TicketStatus
 
+
 class TicketRepository:
-    __file_path: Path = Path(__file__).resolve().parent.parent / "data"/"ticket.json"
+    __file_path: Path = Path(__file__).resolve().parent.parent / "data" / "ticket.json"
 
     def _ensure_file_exists(self):
         if not self.__file_path.exists():
@@ -14,12 +15,12 @@ class TicketRepository:
 
     def create_ticket(self, ticket: Ticket) -> Ticket:
         self._ensure_file_exists()
-        tickets=self._read_tickets_from_file()
+        tickets = self._read_tickets_from_file()
         tickets.append(ticket)
         self._write_tickets_to_file(tickets)
         return ticket
 
-    def get_all_tickets(self):
+    def get_all_tickets(self) -> list[Ticket]:
         return self._read_tickets_from_file()
 
     def get_ticket_by_id(self, ticket_id: str) -> Ticket | None:
@@ -42,7 +43,9 @@ class TicketRepository:
 
     def delete_ticket(self, ticket_id: str) -> bool:
         tickets = self._read_tickets_from_file()
-        updated_tickets = [ticket for ticket in tickets if ticket.ticket_id != ticket_id]
+        updated_tickets = [
+            ticket for ticket in tickets if ticket.ticket_id != ticket_id
+        ]
         if len(updated_tickets) == len(tickets):
             return False
         self._write_tickets_to_file(updated_tickets)
@@ -51,7 +54,7 @@ class TicketRepository:
     def update_ticket(self, ticket_id: str, updated_ticket: Ticket) -> Ticket | None:
         tickets = self._read_tickets_from_file()
         for index, ticket in enumerate(tickets):
-            if ticket.ticket_id ==ticket_id:
+            if ticket.ticket_id == ticket_id:
                 original_ticket = tickets[index]
                 tickets[index] = updated_ticket
                 tickets[index].updated_date = datetime.now(timezone.utc)
@@ -61,9 +64,11 @@ class TicketRepository:
                 return tickets[index]
         return None
 
-    def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket | None:
+    def update_ticket_status(
+        self, ticket_id: str, status: TicketStatus
+    ) -> Ticket | None:
         tickets = self._read_tickets_from_file()
-        for index,ticket in enumerate(tickets):
+        for index, ticket in enumerate(tickets):
             if ticket.ticket_id == ticket_id:
                 tickets[index].status = status
                 tickets[index].updated_date = datetime.now(timezone.utc)
