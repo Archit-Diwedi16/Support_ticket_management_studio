@@ -21,8 +21,8 @@ def get_ticket_by_id(
     return service.get_ticket_by_id(ticket_id)
 
 
-@router.post("", response_model=TicketResponse)
-def create_Ticket(
-    ticket_create: TicketCreate, services: ITicketService = Depends(get_ticket_service)
+@router.post("", response_model=TicketResponse,status_code=201)
+def create_ticket(
+    ticket_create: TicketCreate, service: ITicketService = Depends(get_ticket_service)
 ):
-    return services.create_ticket(ticket_create)
+    return service.create_ticket(ticket_create)
