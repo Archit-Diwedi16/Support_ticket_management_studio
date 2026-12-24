@@ -79,8 +79,7 @@ class TicketService:
         return update_status
 
     def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket:
-        original_ticket = self.get_ticket_by_id(ticket_id)
-        original_ticket.status = status
+        self.get_ticket_by_id(ticket_id)
         ticket_status_update = self.ticket_repository.update_ticket_status(
             ticket_id, status
         )
