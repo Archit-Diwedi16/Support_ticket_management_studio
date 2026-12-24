@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, Path
 from app.services.interfaces import ITicketService
 from app.dependencies import get_ticket_service
 from app.schemas.ticket import TicketResponse, TicketCreate
+from app.models.ticket import TicketStatus
 
 router = APIRouter()
 
@@ -27,7 +28,7 @@ def create_ticket(
 ):
     return service.create_ticket(ticket_create)
 
-@router.delete("/{ticket_id}",response_model=bool)
+@router.delete("/{ticket_id}",status_code=204)
 def delete_ticket(
     ticket_id: str = Path(
             ..., description="Unique Id of Ticket", min_length=8, max_length=20
@@ -35,3 +36,23 @@ def delete_ticket(
         service: ITicketService = Depends(get_ticket_service),
 ):
     return service.delete_ticket(ticket_id)
+
+@router.put("/{ticket_id}",response_model=TicketResponse)
+def update_ticket(
+    ticket_update:TicketCreate,
+    ticket_id: str = Path(
+            ..., description="Unique Id of Ticket", min_length=8, max_length=20
+        ),
+        service: ITicketService = Depends(get_ticket_service),
+):
+    return service.update_ticket(ticket_id,ticket_update)
+
+@router.patch("/{ticket_id}",response_model=TicketResponse)
+def update_ticket_status(
+    ticket_update_status:TicketStatus,
+        ticket_id: str = Path(
+                ..., description="Unique Id of Ticket", min_length=8, max_length=20
+            ),
+            service: ITicketService = Depends(get_ticket_service),
+):
+    return service.update_ticket_status(ticket_id,ticket_update_status)
