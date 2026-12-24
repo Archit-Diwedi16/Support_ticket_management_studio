@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Path
 from app.services.interfaces import ITicketService
 from app.dependencies import get_ticket_service
 from app.schemas.ticket import TicketResponse
@@ -11,8 +11,13 @@ def get_all_tickets(
 ):
     return service.get_all_tickets()
 
-@router.get("{ticketI_id}", response_model=TicketResponse)
+@router.get("/{ticket_id}", response_model=TicketResponse)
 def get_ticket_by_id(
-    ticket_id:str,service: ITicketService =Depends(get_ticket_service)
+    ticket_id:str = Path(
+        ...,
+        description="Unique Id of Ticket",
+        min_length=8,
+        max_length=20
+    ),service: ITicketService =Depends(get_ticket_service)
 ):
     return service.get_ticket_by_id(ticket_id)
