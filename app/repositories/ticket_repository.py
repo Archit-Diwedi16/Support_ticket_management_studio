@@ -12,11 +12,12 @@ class TicketRepository:
             self.__file_path.parent.mkdir(parents=True, exist_ok=True)
             self.__file_path.write_text("[]", encoding="utf-8")
 
-    def create_ticket(self, ticket: Ticket):
+    def create_ticket(self, ticket: Ticket) -> Ticket:
         self._ensure_file_exists()
         tickets=self._read_tickets_from_file()
         tickets.append(ticket)
         self._write_tickets_to_file(tickets)
+        return ticket
 
     def get_all_tickets(self):
         return self._read_tickets_from_file()

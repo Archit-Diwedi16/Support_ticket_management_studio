@@ -1,11 +1,12 @@
 from fastapi import Depends
 
-from app.repositories.ticket_repository import TicketRepository
+from app.repositories.interfaces import ITicketRepository
 from app.services.ticket_service import TicketService
+from app.repositories.ticket_repository import TicketRepository
 
 
-def get_ticket_repository() -> TicketRepository:
+def get_ticket_repository() -> ITicketRepository:
     return TicketRepository()
 
-def get_ticket_service(repository: TicketRepository = Depends(get_ticket_repository)) -> TicketService:
+def get_ticket_service(repository: ITicketRepository = Depends(get_ticket_repository)) -> TicketService:
     return TicketService(repository)

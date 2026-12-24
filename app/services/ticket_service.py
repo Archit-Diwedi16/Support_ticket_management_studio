@@ -1,9 +1,13 @@
-from app.models.ticket import CreateTicketRequest, Ticket, TicketPriority, TicketStatus
+from app.models.ticket import Ticket,TicketPriority, TicketStatus
+from app.repositories.interfaces import ITicketRepository
+from app.schemas.ticket import BaseTicket,TicketCreate
+
+
 class TicketService:
-    def __init__(self, ticket_repository):
+    def __init__(self, ticket_repository:ITicketRepository):
         self.ticket_repository = ticket_repository
 
-    def create_ticket(self, create_ticket: CreateTicketRequest):
+    def create_ticket(self, create_ticket: TicketCreate):
         ticket_data = create_ticket.model_dump()
         ticket_data.update({
             "ticket_id": self.generate_ticket_id(),

@@ -8,7 +8,7 @@ class ITicketRepository(Protocol):
     def get_ticket_by_id(self, ticket_id: str) -> Ticket | None:
         ...
 
-    def update_ticket(self, ticket_id: str, ticket: Ticket) -> Ticket | None:
+    def update_ticket(self, ticket_id: str, updated_ticket: Ticket) -> Ticket | None:
         ...
 
     def delete_ticket(self, ticket_id: str) -> bool:
