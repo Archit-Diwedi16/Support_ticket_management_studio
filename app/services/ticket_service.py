@@ -12,7 +12,7 @@ class TicketService:
         ticket_data = create_ticket.model_dump()
         ticket_data.update(
             {
-                "ticket_id": self.generate_ticket_id(),
+                "ticket_id": self._generate_ticket_id(),
             }
         )
         ticket: Ticket = Ticket.model_validate(ticket_data)
@@ -87,7 +87,7 @@ class TicketService:
             raise TicketNotFoundError(f"ticket not found for {ticket_id}")
         return ticket_status_update
 
-    def generate_ticket_id(self) -> str:
+    def _generate_ticket_id(self) -> str:
         tickets = self.ticket_repository.get_all_tickets()
         if not tickets:
             return "TKT-" + str(1).zfill(4)
