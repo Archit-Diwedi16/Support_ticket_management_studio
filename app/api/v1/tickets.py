@@ -1,8 +1,7 @@
 from fastapi import APIRouter, Depends, Path
 from app.services.interfaces import ITicketService
 from app.dependencies import get_ticket_service
-from app.schemas.ticket import TicketResponse, TicketCreate, TicketUpdate
-from app.models.ticket import TicketStatus
+from app.schemas.ticket import TicketResponse, TicketCreate, TicketUpdate, TicketStatusUpdate
 
 router = APIRouter()
 
@@ -49,7 +48,7 @@ def update_ticket(
 
 @router.patch("/{ticket_id}/status",response_model=TicketResponse)
 def update_ticket_status(
-    ticket_update_status:TicketStatus,
+    ticket_update_status:TicketStatusUpdate,
         ticket_id: str = Path(
                 ..., description="Unique Id of Ticket", min_length=8, max_length=20
             ),
