@@ -1,6 +1,6 @@
 from app.models.ticket import Ticket, TicketPriority, TicketStatus
 from app.repositories.interfaces import ITicketRepository
-from app.schemas.ticket import TicketCreate
+from app.schemas.ticket import TicketCreate, TicketUpdate
 from app.core.exceptions import TicketNotFoundError
 
 
@@ -65,7 +65,7 @@ class TicketService:
             return deletion_status
         raise TicketNotFoundError(f"ticket not found for {ticket_id}")
 
-    def update_ticket(self, ticket_id: str, updated_ticket: TicketCreate) -> Ticket:
+    def update_ticket(self, ticket_id: str, updated_ticket: TicketUpdate) -> Ticket:
         ticket_data = updated_ticket.model_dump()
         original_ticket = self.get_ticket_by_id(ticket_id)
         ticket_data.update(

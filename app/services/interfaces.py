@@ -1,7 +1,7 @@
 from typing import Protocol
 
 from app.models.ticket import Ticket, TicketStatus
-from app.schemas.ticket import TicketCreate
+from app.schemas.ticket import TicketCreate, TicketUpdate
 
 class ITicketService(Protocol):
     def create_ticket(self, create_ticket: TicketCreate) -> Ticket:
@@ -16,7 +16,7 @@ class ITicketService(Protocol):
     def delete_ticket(self, ticket_id: str) -> bool:
         ...
 
-    def update_ticket(self, ticket_id: str, updated_ticket: TicketCreate) -> Ticket:
+    def update_ticket(self, ticket_id: str, updated_ticket: TicketUpdate) -> Ticket:
         ...
 
     def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket:

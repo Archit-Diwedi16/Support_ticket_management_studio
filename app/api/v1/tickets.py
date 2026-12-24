@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, Path
 from app.services.interfaces import ITicketService
 from app.dependencies import get_ticket_service
-from app.schemas.ticket import TicketResponse, TicketCreate
+from app.schemas.ticket import TicketResponse, TicketCreate, TicketUpdate
 from app.models.ticket import TicketStatus
 
 router = APIRouter()
@@ -35,11 +35,11 @@ def delete_ticket(
         ),
         service: ITicketService = Depends(get_ticket_service),
 ):
-    return service.delete_ticket(ticket_id)
+    service.delete_ticket(ticket_id)
 
 @router.put("/{ticket_id}",response_model=TicketResponse)
 def update_ticket(
-    ticket_update:TicketCreate,
+    ticket_update:TicketUpdate,
     ticket_id: str = Path(
             ..., description="Unique Id of Ticket", min_length=8, max_length=20
         ),
@@ -47,7 +47,7 @@ def update_ticket(
 ):
     return service.update_ticket(ticket_id,ticket_update)
 
-@router.patch("/{ticket_id}",response_model=TicketResponse)
+@router.patch("/{ticket_id}/status",response_model=TicketResponse)
 def update_ticket_status(
     ticket_update_status:TicketStatus,
         ticket_id: str = Path(
