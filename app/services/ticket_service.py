@@ -19,8 +19,8 @@ class TicketService:
         return self.ticket_repository.create_ticket(ticket)
 
     def get_ticket_by_id(self, ticket_id: str) -> Ticket:
-        ticket= self.ticket_repository.get_ticket_by_id(ticket_id)
-        if(ticket is None):
+        ticket = self.ticket_repository.get_ticket_by_id(ticket_id)
+        if ticket is None:
             raise TicketNotFoundError(f"ticket not found for {ticket_id}")
         return ticket
 
@@ -59,26 +59,35 @@ class TicketService:
                 tickets = [ticket for ticket in tickets if ticket.description == value]
         return tickets
 
-    def delete_ticket(self,ticket_id:str) -> bool:
-        deletion_status= self.ticket_repository.delete_ticket(ticket_id)
+    def delete_ticket(self, ticket_id: str) -> bool:
+        deletion_status = self.ticket_repository.delete_ticket(ticket_id)
         if deletion_status:
             return deletion_status
         raise TicketNotFoundError(f"ticket not found for {ticket_id}")
 
-    def update_ticket(self,ticket_id:str,updated_ticket:TicketCreate) -> Ticket:
-        ticket_data= updated_ticket.model_dump()
-        original_ticket=self.ticket_repository.get_ticket_by_id(ticket_id)
-        if(original_ticket is None):
-            raise TicketNotFoundError(f"ticket not found for {ticket_id}")
+    def update_ticket(self, ticket_id: str, updated_ticket: TicketCreate) -> Ticket:
+        ticket_data = updated_ticket.model_dump()
+        original_ticket = self.get_ticket_by_id(ticket_id)
         ticket_data.update(
             ticket_id=original_ticket.ticket_id,
-            created_date=original_ticket.created_date
+            created_date=original_ticket.created_date,
         )
-        ticket: Ticket=Ticket.model_validate(ticket_data)
-        update_status=self.ticket_repository.update_ticket(ticket_id,ticket)
+        ticket: Ticket = Ticket.model_validate(ticket_data)
+        update_status = self.ticket_repository.update_ticket(ticket_id, ticket)
         if update_status is None:
-            raise TicketNotFoundError(f"ticket not found for {ticket_id}") 
+            raise TicketNotFoundError(f"ticket not found for {ticket_id}")
         return update_status
+
+    def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket:
+        original_ticket = self.get_ticket_by_id(ticket_id)
+        original_ticket.status = status
+        ticket_status_update = self.ticket_repository.update_ticket_status(
+            ticket_id, status
+        )
+        if ticket_status_update is None:
+            raise TicketNotFoundError(f"ticket not found for {ticket_id}")
+        return ticket_status_update
+
     def generate_ticket_id(self) -> str:
         tickets = self.ticket_repository.get_all_tickets()
         if not tickets:
