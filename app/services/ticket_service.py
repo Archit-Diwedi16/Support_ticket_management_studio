@@ -18,7 +18,7 @@ class TicketService:
         ticket: Ticket = Ticket.model_validate(ticket_data)
         return self.ticket_repository.create_ticket(ticket)
 
-    def get_ticket_by_id(self, ticket_id: str) -> Ticket | None:
+    def get_ticket_by_id(self, ticket_id: str) -> Ticket:
         ticket= self.ticket_repository.get_ticket_by_id(ticket_id)
         if(ticket is None):
             raise TicketNotFoundError(f"ticket not found for {ticket_id}")
@@ -59,6 +59,11 @@ class TicketService:
                 tickets = [ticket for ticket in tickets if ticket.description == value]
         return tickets
 
+    def delete_ticket(self,ticket_id:str) -> bool:
+        deletion_status= self.ticket_repository.delete_ticket(ticket_id)
+        if deletion_status:
+            return deletion_status
+        raise TicketNotFoundError(f"ticket not found for {ticket_id}")
     def generate_ticket_id(self) -> str:
         tickets = self.ticket_repository.get_all_tickets()
         if not tickets:
