@@ -6,11 +6,11 @@ services:
 
     environment:
       POSTGRES_USER: app_user
-      POSTGRES_PASSWORD: change_this_local_password
+      POSTGRES_PASSWORD: local_dev_123
       POSTGRES_DB: support_ticket_db
 
     ports:
-      - "5432:5432"
+      - "5433:5432"
 
     volumes:
       - postgres_data:/var/lib/postgresql/data
