@@ -11,7 +11,7 @@ class TicketDB(Base):
 
     ticket_id:Mapped[str] = mapped_column(
         String(20),
-        primary_keyALCHEM=True
+        primary_key=True
     )
 
     customer_name:Mapped[str] = mapped_column(
@@ -36,7 +36,7 @@ class TicketDB(Base):
     priority: Mapped[str] = mapped_column(
         String(20),
         nullable=False,
-        default=TicketPriority.MEDIUM
+        default=TicketPriority.MEDIUM.value
     )
     status: Mapped[str] = mapped_column(
         String(20),
