@@ -12,7 +12,7 @@ class TicketService:
         ticket_data = create_ticket.model_dump()
         ticket_data.update(
             {
-                "ticket_id": self._generate_ticket_id(),
+                "ticket_id": await self._generate_ticket_id(),
             }
         )
         ticket: Ticket = Ticket.model_validate(ticket_data)
@@ -28,6 +28,7 @@ class TicketService:
         tickets: list[Ticket] = await self.ticket_repository.get_all_tickets()
         for key, value in filters.items():
             if key == "status":
+                value=value.tittle()
                 if value not in TicketStatus.__members__:
                     raise ValueError(
                         f"Invalid status value: {value}. Valid values are: {[status.value for status in TicketStatus]}"
@@ -36,6 +37,7 @@ class TicketService:
                     ticket for ticket in tickets if ticket.status == TicketStatus(value)
                 ]
             elif key == "priority":
+                value=value.tittle()
                 if value not in TicketPriority.__members__:
                     raise ValueError(
                         f"Invalid priority value: {value}. Valid values are: {[priority.value for priority in TicketPriority]}"
