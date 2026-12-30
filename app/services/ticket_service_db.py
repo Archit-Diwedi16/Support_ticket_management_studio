@@ -40,6 +40,7 @@ class TicketDBService:
         ticket_data.update(
             ticket_id=original_ticket.ticket_id,
             created_date=original_ticket.created_date,
+            status=original_ticket.status
         )
         ticket: Ticket = Ticket.model_validate(ticket_data)
         update_status = await self.ticket_repository.update_ticket(ticket_id, ticket)
