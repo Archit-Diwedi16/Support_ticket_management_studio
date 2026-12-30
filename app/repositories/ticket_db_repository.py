@@ -33,9 +33,9 @@ class TicketDBRepository:
             return None
         return Ticket.model_validate(ticket_db, from_attributes=True)
 
-    async def get_all_tickets(self) -> list[Ticket]:
+    async def get_all_tickets(self, **filters) -> list[Ticket]:
 
-        statement = select(TicketDB)
+        statement = select(TicketDB).filter_by(**filters)
 
         result = await self.db.execute(statement)
 

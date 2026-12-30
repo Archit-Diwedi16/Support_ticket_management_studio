@@ -25,40 +25,7 @@ class TicketService:
         return ticket
 
     async def get_all_tickets(self, **filters) -> list[Ticket]:
-        tickets: list[Ticket] = await self.ticket_repository.get_all_tickets()
-        for key, value in filters.items():
-            if key == "status":
-                value=value.tittle()
-                if value not in TicketStatus.__members__:
-                    raise ValueError(
-                        f"Invalid status value: {value}. Valid values are: {[status.value for status in TicketStatus]}"
-                    )
-                tickets = [
-                    ticket for ticket in tickets if ticket.status == TicketStatus(value)
-                ]
-            elif key == "priority":
-                value=value.tittle()
-                if value not in TicketPriority.__members__:
-                    raise ValueError(
-                        f"Invalid priority value: {value}. Valid values are: {[priority.value for priority in TicketPriority]}"
-                    )
-                tickets = [
-                    ticket
-                    for ticket in tickets
-                    if ticket.priority == TicketPriority(value)
-                ]
-            elif key == "customer_email":
-                tickets = [
-                    ticket for ticket in tickets if ticket.customer_email == value
-                ]
-            elif key == "customer_name":
-                tickets = [
-                    ticket for ticket in tickets if ticket.customer_name == value
-                ]
-            elif key == "title":
-                tickets = [ticket for ticket in tickets if ticket.title == value]
-            elif key == "description":
-                tickets = [ticket for ticket in tickets if ticket.description == value]
+        tickets: list[Ticket] = await self.ticket_repository.get_all_tickets(**filters)
         return tickets
 
     async def delete_ticket(self, ticket_id: str) -> bool:

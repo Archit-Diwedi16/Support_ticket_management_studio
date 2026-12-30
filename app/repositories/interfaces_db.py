@@ -15,7 +15,7 @@ class ITicketDBRepository(Protocol):
     async def delete_ticket(self, ticket_id: str) -> bool:
         ...
 
-    async def get_all_tickets(self) -> list[Ticket]:
+    async def get_all_tickets(self, **filters) -> list[Ticket]:
         ...
 
     async def update_ticket_status(self, ticket_id: str, status: TicketStatus) -> Ticket | None:
