@@ -4,7 +4,7 @@ from app.schemas.ticket import TicketCreate, TicketUpdate, TicketStatusUpdate
 from app.core.exceptions import TicketNotFoundError
 
 
-class TicketService:
+class TicketDBService:
     def __init__(self, ticket_repository: ITicketDBRepository):
         self.ticket_repository = ticket_repository
 

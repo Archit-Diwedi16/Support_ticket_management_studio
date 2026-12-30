@@ -3,7 +3,7 @@ from typing import Protocol
 from app.models.ticket import Ticket
 from app.schemas.ticket import TicketCreate, TicketUpdate, TicketStatusUpdate
 
-class ITicketService(Protocol):
+class ITicketDBService(Protocol):
     async def create_ticket(self, create_ticket: TicketCreate) -> Ticket:
         ...
 

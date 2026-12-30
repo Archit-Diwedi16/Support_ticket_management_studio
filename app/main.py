@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 from starlette.responses import JSONResponse
 from app.core.config import settings
 from app.api.v1 import tickets,health
+from app.api.v2 import tickets as tickets_db
 from app.core.exceptions import AppException
 
 app = FastAPI(
@@ -26,4 +27,5 @@ async def handle_app_exception(
     )
 
 app.include_router(tickets.router, prefix="/api/v1/tickets", tags=["tickets"])
+app.include_router(tickets_db.router,prefix="api/v2/tickets",tags=["tickets"])
 app.include_router(health.router,tags=["health"])
