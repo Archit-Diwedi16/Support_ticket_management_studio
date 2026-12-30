@@ -27,5 +27,5 @@ async def handle_app_exception(
     )
 
 app.include_router(tickets.router, prefix="/api/v1/tickets", tags=["tickets"])
-app.include_router(tickets_db.router,prefix="api/v2/tickets",tags=["tickets"])
+app.include_router(tickets_db.router,prefix="/api/v2/tickets",tags=["tickets"])
 app.include_router(health.router,tags=["health"])
